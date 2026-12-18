@@ -2,135 +2,227 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
-  <meta name="description" content="Undangan Pernikahan Digital - Cut Amrina & Martunis | Divine Heritage Edition" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="description" content="Undangan Pernikahan Digital - Rizu Zaman & Mega Apriliani | Divine Heritage Edition" />
+  <meta name="theme-color" content="#04201B" />
 
-  <meta property="og:title" content="Pernikahan Cut Amrina & Martunis" />
+  <meta property="og:title" content="Pernikahan Rizu & Mega" />
   <meta property="og:description" content="Peunyeum rindu lam linto baro, tanda cinta seutia sampoe an mata uroe leupah." />
   <meta property="og:image" content="https://i.ibb.co.com/ym8TbJD7/IMG-20260119-233227.jpg" />
 
-  <title>Pernikahan Cut Amrina & Martunis</title>
+  <title>Pernikahan Rizu & Mega</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
   <script src="https://cdn.tailwindcss.com"></script>
-
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <style>
     :root {
-      --charcoal: #0A0A0A;
-      --gold: #D4AF37;
-      --ivory: #FFFFF0;
+      --bg: #04201B;       /* zamrud malam */
+      --bg2: #0B3D31;      /* zamrud tua */
+      --gold: #F0C96A;     /* emas hangat */
+      --gold-d: #C99A2E;   /* emas tua */
+      --rose: #D9577A;     /* mawar Aceh */
+      --ivory: #FFF8E7;
     }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: var(--charcoal);
+      margin: 0;
       color: var(--ivory);
       font-family: 'Montserrat', sans-serif;
       overflow-x: hidden;
-      margin: 0;
+      background:
+        radial-gradient(900px 520px at 12% -5%, rgba(217,87,122,.24), transparent 60%),
+        radial-gradient(800px 560px at 100% 35%, rgba(240,201,106,.14), transparent 60%),
+        radial-gradient(700px 500px at 0% 85%, rgba(30,160,125,.18), transparent 60%),
+        linear-gradient(180deg, var(--bg2), var(--bg) 65%);
+      background-attachment: fixed;
     }
 
-    /* Bismillah SVG Animation */
-    .bismillah-svg {
-      width: 280px;
-      margin: 0 auto 40px;
-      display: block;
+    .t-gold { color: var(--gold); }
+    .mute { color: rgba(255,248,231,.72); }
+    .gold-text {
+      background: linear-gradient(90deg,#F8E6A8,#F0C96A,#C99A2E,#F8E6A8);
+      background-size: 200% auto;
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      animation: shine 7s linear infinite;
     }
-    .bismillah-path {
-      stroke-dasharray: 1200;
-      stroke-dashoffset: 1200;
-      animation: drawBismillah 8s ease forwards;
-      fill: transparent;
-      stroke: var(--gold);
-      stroke-width: 0.6;
-    }
-    @keyframes drawBismillah {
-      70% { fill: transparent; }
-      100% { stroke-dashoffset: 0; fill: rgba(212, 175, 55, 0.3); }
-    }
-
-    /* Custom Cursor */
-    .custom-cursor {
-      position: fixed;
-      width: 14px; height: 14px;
-      border: 2px solid var(--gold);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      mix-blend-mode: difference;
-      transition: transform 0.2s ease;
-    }
-    @media (max-width: 768px) { .custom-cursor { display: none; } }
-
-    #particle-canvas {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      z-index: -2;
-    }
-
-    .glass {
-      background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(212, 175, 55, 0.2);
-      border-radius: 24px;
-    }
+    @keyframes shine { to { background-position: 200% center; } }
 
     .font-title { font-family: 'Cinzel Decorative', serif; }
     .font-poetic { font-family: 'Cormorant Garamond', serif; font-style: italic; }
+    .font-arab { font-family: 'Amiri', serif; }
+
+    /* Bismillah */
+    .bismillah {
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      line-height: 1.5;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: rise 2.4s ease .3s forwards;
+      text-shadow: 0 0 28px rgba(240,201,106,.45);
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+    /* Ornamen pemisah */
+    .orn { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 26px auto; max-width: 320px; }
+    .orn::before, .orn::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, var(--gold)); }
+    .orn::after { transform: scaleX(-1); }
+    .orn i { width: 9px; height: 9px; background: var(--rose); transform: rotate(45deg); box-shadow: 0 0 12px var(--rose); }
+
+    /* Kartu kaca */
+    .glass {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(240,201,106,.28);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
+    }
+
+    /* Countdown */
+    .cd-box {
+      min-width: 70px; padding: 14px 8px; border-radius: 18px;
+      background: linear-gradient(160deg, rgba(240,201,106,.18), rgba(217,87,122,.12));
+      border: 1px solid rgba(240,201,106,.35);
+    }
+    .cd-box span { display: block; font-family: 'Cinzel Decorative', serif; font-size: clamp(1.7rem, 6vw, 2.8rem); color: var(--gold); }
+    .cd-box small { font-size: 10px; letter-spacing: .18em; color: rgba(255,248,231,.6); }
 
     .btn-gold {
-      background: linear-gradient(45deg, #b8860b, #D4AF37, #b8860b);
-      background-size: 200% auto;
-      color: var(--charcoal);
-      transition: 0.5s;
-      cursor: pointer;
-      font-weight: 700;
+      background: linear-gradient(110deg, #B8862B, #F0C96A 45%, #B8862B);
+      background-size: 220% auto;
+      color: #1A1204; font-weight: 700; cursor: pointer; border: 0;
+      transition: background-position .5s, transform .25s, box-shadow .25s;
+      box-shadow: 0 10px 30px rgba(240,201,106,.25);
     }
-    .btn-gold:hover { background-position: right center; transform: scale(1.05); }
+    .btn-gold:hover { background-position: right center; transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 34px rgba(240,201,106,.4); }
+    .btn-gold:focus-visible, .music-btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
 
-    #three-container { width: 100%; height: 350px; position: relative; }
+    #three-container { width: 100%; max-width: 520px; height: 340px; margin: 0 auto; }
+    #particle-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 
+    /* Cursor */
+    .custom-cursor {
+      position: fixed; width: 14px; height: 14px; border: 2px solid var(--gold); border-radius: 50%;
+      pointer-events: none; z-index: 9999; transform: translate(-50%,-50%);
+    }
+    @media (max-width: 768px), (pointer: coarse) { .custom-cursor { display: none; } }
+
+    /* Halaman pembuka */
     #landing {
-      position: fixed;
-      inset: 0;
-      background: var(--charcoal);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      z-index: 9999;
-      transition: 1.5s cubic-bezier(0.65, 0, 0.35, 1);
+      position: fixed; inset: 0; z-index: 9998;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      background:
+        radial-gradient(600px 420px at 50% 20%, rgba(217,87,122,.28), transparent 65%),
+        radial-gradient(700px 500px at 50% 100%, rgba(240,201,106,.18), transparent 65%),
+        linear-gradient(180deg, var(--bg2), var(--bg));
+      transition: transform 1.4s cubic-bezier(.65,0,.35,1), opacity 1.4s;
     }
-    #landing.hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+    #landing.open { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+    .frame { border: 1px solid rgba(240,201,106,.45); border-radius: 200px 200px 24px 24px; padding: 48px 28px 40px; max-width: 420px; margin: 0 18px; background: rgba(0,0,0,.18); }
 
+    /* Tombol musik */
     .music-btn {
-      position: fixed;
-      bottom: 25px; left: 25px;
-      z-index: 1000;
-      width: 45px; height: 45px;
-      background: rgba(0,0,0,0.8);
-      border: 1px solid var(--gold);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      position: fixed; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); left: 22px; z-index: 1000;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(4,32,27,.85); border: 1px solid var(--gold); color: var(--gold);
+      display: none; align-items: center; justify-content: center; cursor: pointer;
     }
-    .rotating { animation: spin 5s linear infinite; }
-    @keyframes spin { 100% { transform: rotate(360deg); } }
+    .music-btn.show { display: flex; }
+    .music-btn.on::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid var(--gold); animation: pulse 2s ease-out infinite; }
+    @keyframes pulse { from { opacity: .7; transform: scale(.9); } to { opacity: 0; transform: scale(1.35); } }
 
-    .fade-in { opacity: 0; transform: translateY(20px); transition: 1s all ease; }
-    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in { opacity: 0; transform: translateY(18px); transition: opacity 1s ease, transform 1s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    .field { width: 100%; background: rgba(255,255,255,.06); border: 1px solid rgba(240,201,106,.3); border-radius: 14px; padding: 14px 16px; color: var(--ivory); outline: none; font: inherit; transition: border-color .3s; }
+    .field:focus { border-color: var(--gold); }
+    .field::placeholder { color: rgba(255,248,231,.42); }
+    footer { padding-bottom: 90px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      .bismillah, .fade-in { opacity: 1; transform: none; }
+    }
+
+    /* Foto pasangan */
+    .portrait { margin: 0 auto; width: min(240px, 62vw); aspect-ratio: 3/4; padding: 6px;
+      border-radius: 999px 999px 28px 28px;
+      background: linear-gradient(160deg, #F8E6A8, #C99A2E 40%, #D9577A);
+      box-shadow: 0 18px 44px rgba(0,0,0,.45), 0 0 40px rgba(240,201,106,.18); }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; display: block; border-radius: 999px 999px 22px 22px; }
+
+    /* ===== Animasi tambahan ===== */
+    @property --a { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+    @keyframes spinA { to { --a: 360deg; } }
+    @keyframes fadeo { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes floaty { 50% { transform: translateY(-9px); } }
+    @keyframes glowp { 50% { box-shadow: 0 18px 44px rgba(0,0,0,.45), 0 0 62px rgba(240,201,106,.42); } }
+    @keyframes beat { 0%,100% { transform: scale(1); } 14% { transform: scale(1.2); } 28% { transform: scale(1); } 42% { transform: scale(1.13); } }
+    @keyframes glow { 50% { text-shadow: 0 0 46px rgba(240,201,106,.9); } }
+    @keyframes sweep { 0%,55% { left: -70%; } 100% { left: 130%; } }
+    @keyframes sweepbg { 0%,50% { background-position: 160% 0; } 100% { background-position: -60% 0; } }
+    @keyframes diamond { 50% { transform: rotate(225deg) scale(1.3); } }
+    @keyframes pop { 0% { transform: translateY(-12px) scale(1.15); opacity: .25; } 100% { transform: none; opacity: 1; } }
+    @keyframes drift { to { transform: translate(8vmax, 6vmax) scale(1.15); } }
+
+    #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 9997; background: linear-gradient(90deg, var(--rose), var(--gold)); box-shadow: 0 0 12px var(--gold); }
+    .aurora { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+    .aurora i { position: absolute; width: 55vmax; height: 55vmax; border-radius: 50%; filter: blur(90px); opacity: .26; animation: drift 22s ease-in-out infinite alternate; }
+    .aurora i:nth-child(1) { background: #D9577A; left: -20vmax; top: -18vmax; }
+    .aurora i:nth-child(2) { background: #1EA07D; right: -22vmax; top: 30vh; animation-duration: 28s; animation-delay: -8s; }
+    .aurora i:nth-child(3) { background: #F0C96A; left: 10vw; bottom: -30vmax; opacity: .16; animation-duration: 32s; animation-delay: -14s; }
+
+    /* Halaman pembuka: bingkai bercahaya + teks muncul bertahap */
+    .frame { position: relative; }
+    .frame::before {
+      content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 2px; pointer-events: none;
+      background: conic-gradient(from var(--a), transparent 0 68%, var(--gold), var(--rose), transparent);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      animation: spinA 6s linear infinite;
+    }
+    .frame > * { opacity: 0; animation: rise 1.1s ease forwards; }
+    .frame > :nth-child(1) { animation-delay: .2s; } .frame > :nth-child(2) { animation-delay: .5s; }
+    .frame > :nth-child(3) { animation-delay: .75s; } .frame > :nth-child(4) { animation-delay: 1.05s; }
+    .frame > button { animation: fadeo 1.1s ease 1.4s forwards; }
+
+    .btn-gold { position: relative; overflow: hidden; }
+    .btn-gold::after { content: ""; position: absolute; top: 0; left: -70%; width: 40%; height: 100%; pointer-events: none;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.6), transparent); transform: skewX(-20deg); animation: sweep 3.8s ease-in-out infinite; }
+
+    .bismillah { animation: rise 2.4s ease .3s forwards, glow 4s ease-in-out 2.7s infinite; }
+    .orn i { animation: diamond 3.2s ease-in-out infinite; }
+    .amp { animation: beat 2.4s ease-in-out infinite; }
+    .portrait { animation: floaty 6s ease-in-out infinite, glowp 4s ease-in-out infinite; }
+    .portrait::after { content: ""; position: absolute; inset: 6px; border-radius: 999px 999px 22px 22px; pointer-events: none;
+      background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.3) 50%, transparent 62%); background-size: 250% 100%; animation: sweepbg 6s ease-in-out infinite; }
+    .cd-box span.tick { animation: pop .5s ease; }
+
+    /* Variasi masuk saat scroll */
+    .fade-in.from-left:not(.visible) { transform: translateX(-46px); }
+    .fade-in.from-right:not(.visible) { transform: translateX(46px); }
+    .fade-in.zoom:not(.visible) { transform: scale(.9); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .frame > * { opacity: 1; }
+      .fade-in { opacity: 1; transform: none !important; }
+      .aurora i, #progress { display: none; }
+    }
   </style>
 </head>
 <body>
+  <div id="progress"></div>
+  <div class="aurora"><i></i><i></i><i></i></div>
 
-  <audio id="wedding-audio" loop>
+  <!-- Musik: taruh file musik.mp3 di folder yang sama agar paling andal.
+       Jika semua sumber gagal, musik instrumental bawaan (Web Audio) otomatis dipakai. -->
+  <audio id="wedding-audio" loop preload="auto">
+    <source src="musik.mp3" type="audio/mpeg">
     <source src="https://www.bensound.com/bensound-music/bensound-india.mp3" type="audio/mpeg">
     <source src="https://cdn.pixabay.com/download/audio/2022/02/22/audio_d1469e346b.mp3" type="audio/mpeg">
   </audio>
@@ -138,246 +230,330 @@
   <canvas id="particle-canvas"></canvas>
   <div class="custom-cursor" id="cursor"></div>
 
-  <div class="music-btn no-print" id="music-toggle" onclick="toggleMusic()">
-    <i class="fas fa-music text-[#D4AF37]" id="music-icon"></i>
-  </div>
+  <button class="music-btn" id="music-toggle" aria-label="Putar atau hentikan musik" onclick="toggleMusic()">
+    <i class="fas fa-music" id="music-icon"></i>
+  </button>
 
   <div id="landing">
-    <div class="text-center px-6">
-        <h1 class="text-3xl md:text-5xl font-title text-[#D4AF37] mb-6" id="guest-name">Untuk Tamu Kehormatan</h1>
-        <p class="text-ivory/80 text-center max-w-md mx-auto mb-10 font-poetic text-lg leading-relaxed">
+    <div class="frame text-center">
+      <p class="font-arab t-gold text-2xl mb-3">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+      <p class="mute text-sm mb-2">Kepada Yth.</p>
+      <h1 class="text-3xl md:text-4xl font-title gold-text mb-5" id="guest-name">Tamu Kehormatan</h1>
+      <p class="mute font-poetic text-lg leading-relaxed mb-8">
         Peunyeum rindu lam linto baro,<br>tanda cinta seutia sampoe an mata uroe leupah.
-        </p>
-        <button onclick="unlockInvitation()" class="btn-gold px-12 py-4 rounded-full text-lg tracking-widest shadow-[0_0_30px_rgba(212,175,55,0.3)]">
-            BUKA UNDANGAN
-        </button>
+      </p>
+      <button onclick="unlockInvitation()" class="btn-gold px-10 py-4 rounded-full text-base tracking-widest">
+        <i class="fas fa-envelope-open-text mr-2"></i>Buka Undangan
+      </button>
     </div>
   </div>
 
   <div id="main" class="opacity-0 transition-opacity duration-1000">
 
     <section class="min-h-screen flex flex-col justify-center items-center text-center px-6 py-20">
-      
-      <svg class="bismillah-svg" viewBox="0 0 500 150">
-        <path class="bismillah-path" d="M110.5,85.2c-5.1,0-10.2,0.1-15.3,0.3c-1.4,0-2.3-1.2-1.7-2.4c6.3-13.3,18.5-23.7,33.2-28c1.3-0.4,2.5,0.7,2.2,2 c-2.4,12.2-0.4,23.5,6.5,27.5c1.1,0.6,0.9,2.3-0.3,2.6c-4.3,1.1-12.7,2.5-12.7,2.5s-7.1,0.9-10.2,1.2L110.5,85.2z M176.8,75.1 c-2.1-4.7-6.9-7.9-12.4-7.9c-7.6,0-13.7,6.1-13.7,13.7s6.1,13.7,13.7,13.7c5.5,0,10.3-3.2,12.4-7.9h12.5v7.9 c0,11.3,9.2,20.5,20.5,20.5s20.5-9.2,20.5-20.5V75.1H176.8z M219.6,75.1v12.5c0,4.4-3.6,8-8,8s-8-3.6-8-8v-12.5H219.6z M164.4,87.6 c-3.1,0-5.7-2.6-5.7-5.7s2.6-5.7,5.7-5.7s5.7,2.6,5.7,5.7S167.5,87.6,164.4,87.6z M272,75.1c-7.6,0-13.7,6.1-13.7,13.7 s6.1,13.7,13.7,13.7s13.7-6.1,13.7-13.7S279.6,75.1,272,75.1z M272,95.2c-3.1,0-5.7-2.6-5.7-5.7s2.6-5.7,5.7-5.7s5.7,2.6,5.7,5.7 S275.1,95.2,272,95.2z M323.2,75.1h-13.7v27.4h13.7V75.1z M348.8,75.1h-13.7v27.4h13.7V75.1z M384.8,75.1c-11.3,0-20.5,9.2-20.5,20.5 v7.9h13.7v-7.9c0-3.8,3.1-6.8,6.8-6.8s6.8,3.1,6.8,6.8v7.9h13.7v-7.9C405.3,84.3,396.1,75.1,384.8,75.1z" />
-      </svg>
+      <div class="font-arab t-gold bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
 
       <div class="fade-in">
-        <p class="text-[#D4AF37] tracking-[0.3em] mb-4 text-xs font-bold">DENGAN MEMOHON RAHMAT ALLAH SWT</p>
-        <h1 class="font-title text-5xl md:text-7xl text-[#D4AF37] mb-8">UNDANGAN PERNIKAHAN</h1>
-        
-        <div class="font-poetic text-xl md:text-2xl max-w-2xl italic mb-10 px-4 opacity-80">
-            “Bungong jeumpa meubee that mangat Meunan cit hatee kamoe nyang gumbira Meunyo neulangkah rayeuk that berkat Keu jumeu linto ngon dara baro nyang mulia.”
+        <p class="t-gold tracking-[0.3em] mb-4 text-xs font-semibold">DENGAN MEMOHON RAHMAT ALLAH SWT</p>
+        <h1 class="font-title gold-text text-4xl md:text-7xl mb-6">Undangan Pernikahan</h1>
+        <div class="orn"><i></i></div>
+        <div class="font-poetic text-xl md:text-2xl max-w-2xl mx-auto mb-6 px-4 mute">
+          “Bungong jeumpa meubee that mangat Meunan cit hatee kamoe nyang gumbira Meunyo neulangkah rayeuk that berkat Keu jumeu linto ngon dara baro nyang mulia.”
         </div>
       </div>
 
       <div id="three-container"></div>
 
-      <div class="fade-in text-center mt-10">
-        <h2 class="font-title text-3xl md:text-4xl text-[#D4AF37]">Cut Amrina Ismail Yusuf</h2>
-        <p class="mt-2 text-ivory/60 italic font-poetic text-lg">Putri dari Bpk. Ismail Yusuf & Ibu (Alm)</p>
-        <div class="font-poetic text-5xl my-6 text-[#D4AF37]">&</div>
-        <h2 class="font-title text-3xl md:text-4xl text-[#D4AF37]">Martunis Ben Marzuki</h2>
-        <p class="mt-2 text-ivory/60 italic font-poetic text-lg">Putra dari Bpk. Ben Marzuki & Ibu</p>
+      <div class="mt-8 w-full max-w-3xl mx-auto grid md:grid-cols-[1fr_auto_1fr] items-center gap-2 md:gap-8">
+        <div class="fade-in from-left">
+          <figure class="portrait"><img src="foto-rizu.jpg" alt="Foto Rizu Zaman" loading="lazy"></figure>
+          <h2 class="font-title text-2xl md:text-3xl gold-text mt-6">Rizu Zaman</h2>
+          <p class="mt-1 mute font-poetic text-xl">Bin Burhanudin</p>
+        </div>
+        <div class="amp font-poetic text-6xl my-4" style="color:var(--rose);text-shadow:0 0 22px rgba(217,87,122,.6)">&amp;</div>
+        <div class="fade-in from-right" data-delay="250">
+          <figure class="portrait" style="animation-delay:-3s"><img src="foto-mega.jpg" alt="Foto Mega Apriliani" loading="lazy"></figure>
+          <h2 class="font-title text-2xl md:text-3xl gold-text mt-6">Mega Apriliani</h2>
+          <p class="mt-1 mute font-poetic text-xl">Bin Sugandi (Alm)</p>
+        </div>
       </div>
     </section>
 
-    <section class="py-24 px-6 bg-[#080808] border-y border-white/5">
+    <section class="py-24 px-6" style="background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.12));border-block:1px solid rgba(240,201,106,.15)">
       <div class="fade-in text-center">
-        <h2 class="font-title text-3xl text-[#D4AF37] mb-2 uppercase">Jumat, 23 Januari 2026</h2>
-        <p class="text-sm text-gray-500 mb-12 tracking-widest uppercase">23 Jumadil Akhir 1447 H</p>
+        <h2 class="font-title text-3xl md:text-4xl gold-text mb-2">Jumat, 23 Januari 2026</h2>
+        <p class="text-sm mute mb-10 tracking-widest">23 Jumadil Akhir 1447 H</p>
 
-        <div class="glass max-w-3xl mx-auto p-10 mb-16 shadow-2xl">
-            <div class="flex justify-around text-[#D4AF37] font-title">
-            <div><span id="d" class="text-3xl md:text-5xl block">00</span><small class="text-ivory/40 text-[10px]">HARI</small></div>
-            <div><span id="h" class="text-3xl md:text-5xl block">00</span><small class="text-ivory/40 text-[10px]">JAM</small></div>
-            <div><span id="m" class="text-3xl md:text-5xl block">00</span><small class="text-ivory/40 text-[10px]">MENIT</small></div>
-            <div><span id="s" class="text-3xl md:text-5xl block">00</span><small class="text-ivory/40 text-[10px]">DETIK</small></div>
-            </div>
+        <div class="max-w-3xl mx-auto mb-16">
+          <div id="cd-grid" class="flex justify-center gap-3 md:gap-6">
+            <div class="cd-box"><span id="d">00</span><small>HARI</small></div>
+            <div class="cd-box"><span id="h">00</span><small>JAM</small></div>
+            <div class="cd-box"><span id="m">00</span><small>MENIT</small></div>
+            <div class="cd-box"><span id="s">00</span><small>DETIK</small></div>
+          </div>
+          <p id="cd-done" class="font-poetic text-2xl t-gold" style="display:none">Alhamdulillah, acara telah dilaksanakan.</p>
         </div>
 
-        <div class="space-y-4">
-            <p class="text-gray-400 uppercase tracking-widest text-xs">Lokasi Acara</p>
-            <h3 class="font-title text-3xl text-[#D4AF37]">Gampong Alue Papeun</h3>
-            <p class="text-ivory/70 text-sm max-w-sm mx-auto leading-relaxed">Kec. Nisam Antara, Kabupaten Aceh Utara, Aceh</p>
-            <a href="https://maps.google.com" target="_blank" class="btn-gold inline-block mt-10 px-10 py-3 rounded-full shadow-lg text-sm tracking-widest">
-                PETUNJUK LOKASI
-            </a>
+        <div class="glass max-w-md mx-auto p-10">
+          <i class="fas fa-location-dot text-2xl mb-3" style="color:var(--rose)"></i>
+          <p class="mute text-xs tracking-widest mb-2">LOKASI ACARA</p>
+          <h3 class="font-title text-2xl md:text-3xl gold-text">Gampong Alue Papeun</h3>
+          <p class="mute text-sm leading-relaxed mt-2">Kec. Nisam Antara, Kabupaten Aceh Utara, Aceh</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Gampong+Alue+Papeun+Nisam+Antara+Aceh+Utara" target="_blank" rel="noopener" class="btn-gold inline-block mt-8 px-9 py-3 rounded-full text-sm tracking-widest">
+            Petunjuk Lokasi
+          </a>
         </div>
       </div>
     </section>
 
     <section class="py-24 px-6">
-      <div class="fade-in max-w-xl mx-auto glass p-10 shadow-2xl">
-        <h2 class="font-title text-3xl text-center text-[#D4AF37] mb-10">Konfirmasi Kehadiran</h2>
-        <form id="rsvp-form" class="space-y-8">
-          <div class="relative">
-            <input type="text" id="nama" placeholder="Nama Lengkap" required class="w-full bg-transparent border-b border-[#D4AF37]/40 py-2 text-ivory focus:border-[#D4AF37] outline-none transition-all placeholder:text-gray-600">
-          </div>
-          <div class="relative">
-            <select id="kehadiran" required class="w-full bg-transparent border-b border-[#D4AF37]/40 py-2 text-ivory focus:border-[#D4AF37] outline-none transition-all">
-                <option value="" class="bg-black">Pilih Kehadiran</option>
-                <option value="Hadir" class="bg-black">InsyaAllah Hadir</option>
-                <option value="Tidak" class="bg-black">Mohon Maaf Berhalangan</option>
-            </select>
-          </div>
-          <textarea id="pesan" rows="3" placeholder="Ucapan Doa & Pesan" class="w-full bg-white/5 border border-[#D4AF37]/20 p-4 text-ivory rounded-2xl outline-none focus:border-[#D4AF37] transition-all placeholder:text-gray-600"></textarea>
-          <button type="submit" class="btn-gold w-full py-4 rounded-full shadow-2xl uppercase tracking-tighter">Kirim Konfirmasi</button>
+      <div class="fade-in zoom max-w-xl mx-auto glass p-8 md:p-10">
+        <h2 class="font-title text-3xl text-center gold-text mb-2">Konfirmasi Kehadiran</h2>
+        <div class="orn"><i></i></div>
+        <form id="rsvp-form" class="space-y-5">
+          <input type="text" id="nama" placeholder="Nama Lengkap" required class="field">
+          <select id="kehadiran" required class="field">
+            <option value="" style="background:#04201B">Pilih Kehadiran</option>
+            <option value="Hadir" style="background:#04201B">InsyaAllah Hadir</option>
+            <option value="Tidak" style="background:#04201B">Mohon Maaf Berhalangan</option>
+          </select>
+          <textarea id="pesan" rows="3" placeholder="Ucapan Doa & Pesan" class="field"></textarea>
+          <button type="submit" class="btn-gold w-full py-4 rounded-full">Kirim Konfirmasi</button>
         </form>
       </div>
     </section>
 
-    <footer class="py-16 text-center text-gray-600 text-[10px] tracking-[0.2em] uppercase border-t border-white/5">
-      © 2026 • Cut Amrina & Martunis Wedding<br>
-      <span class="mt-2 block opacity-50 italic">Design By Rijul</span>
+    <footer class="pt-14 text-center mute text-[11px] tracking-[0.2em] uppercase" style="border-top:1px solid rgba(240,201,106,.15)">
+      © 2026 • Rizu & Mega Wedding<br>
+      <span class="mt-2 block opacity-60 italic">Design By Rijul</span>
     </footer>
-
   </div>
 
   <script>
-    // Audio Control
+    /* ===== MUSIK ===== */
     const audio = document.getElementById('wedding-audio');
     const musicBtn = document.getElementById('music-toggle');
     const musicIcon = document.getElementById('music-icon');
-    let isPlaying = false;
+    audio.volume = 0.7;
+    let isPlaying = false, useSynth = false, failed = 0;
 
-    function toggleMusic() {
-      if (isPlaying) {
-        audio.pause();
-        musicBtn.classList.remove('rotating');
-        musicIcon.className = "fas fa-pause text-[#D4AF37]";
-      } else {
-        audio.play();
-        musicBtn.classList.add('rotating');
-        musicIcon.className = "fas fa-music text-[#D4AF37]";
-      }
-      isPlaying = !isPlaying;
+    // Jika semua sumber file gagal dimuat, pakai musik bawaan
+    const sources = [...audio.querySelectorAll('source')];
+    sources.forEach(s => s.addEventListener('error', () => {
+      if (++failed === sources.length) { useSynth = true; if (isPlaying) startSynth(); }
+    }));
+
+    // Musik instrumental bawaan (Web Audio): skala Hijaz yang bernuansa Timur Tengah/Aceh
+    let actx, master, synthTimer;
+    function startSynth() {
+      if (synthTimer) return;
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      actx.resume();
+      if (!master) { master = actx.createGain(); master.gain.value = 0.22; master.connect(actx.destination); }
+      const scale = [220, 233.08, 277.18, 293.66, 329.63, 349.23, 415.3, 440];
+      const seq = [0,2,3,4,3,2,1,0, 2,4,5,4,3,2,3,0];
+      let i = 0;
+      const note = (f, t, d, type, v) => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = type; o.frequency.value = f;
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(v, t + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        o.connect(g); g.connect(master); o.start(t); o.stop(t + d + 0.05);
+      };
+      const step = () => {
+        const t = actx.currentTime + 0.05;
+        note(scale[seq[i % seq.length]] * 2, t, 1.6, 'triangle', 0.5);
+        if (i % 4 === 0) { note(110, t, 3.6, 'sine', 0.6); note(164.81, t, 3.6, 'sine', 0.35); }
+        i++;
+      };
+      step(); synthTimer = setInterval(step, 700);
     }
+    function stopSynth() { clearInterval(synthTimer); synthTimer = null; if (actx) actx.suspend(); }
 
-    // Unlock Invitation
+    function setPlaying(on) {
+      isPlaying = on;
+      musicBtn.classList.toggle('on', on);
+      musicIcon.className = on ? 'fas fa-music' : 'fas fa-volume-xmark';
+    }
+    async function startMusic() {
+      if (useSynth) { startSynth(); setPlaying(true); return; }
+      try { await audio.play(); setPlaying(true); }
+      catch (e) { useSynth = true; startSynth(); setPlaying(true); }
+    }
+    function stopMusic() { audio.pause(); stopSynth(); setPlaying(false); }
+    function toggleMusic() { isPlaying ? stopMusic() : startMusic(); }
+
+    // Jeda saat tab disembunyikan, lanjut saat kembali
+    let resumeOnShow = false;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { resumeOnShow = isPlaying; if (isPlaying) stopMusic(); }
+      else if (resumeOnShow) { startMusic(); resumeOnShow = false; }
+    });
+
+    /* ===== BUKA UNDANGAN ===== */
     function unlockInvitation() {
-      document.getElementById('landing').classList.add('hidden');
+      document.getElementById('landing').classList.add('open');
       document.getElementById('main').classList.replace('opacity-0', 'opacity-100');
-      
-      // Auto-play audio Aceh
-      audio.play().then(() => {
-        isPlaying = true;
-        musicBtn.classList.add('rotating');
-      }).catch(e => console.log("Audio play prevented"));
-
+      musicBtn.classList.add('show');
+      startMusic();            // dipanggil dari klik pengguna, jadi diizinkan browser
       initThreeJS();
       initScrollReveal();
+      startPetals();
     }
 
-    // Three.js 3D Infinity Ring
+    /* ===== 3D CINCIN ===== */
     function initThreeJS() {
       const container = document.getElementById('three-container');
+      const w = container.clientWidth, h = container.clientHeight;
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+      const camera = new THREE.PerspectiveCamera(60, w / h, 0.1, 1000);
       const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setSize(w, h);
       container.appendChild(renderer.domElement);
 
-      const geometry = new THREE.TorusKnotGeometry(4.5, 1.3, 150, 20);
-      const material = new THREE.MeshStandardMaterial({ 
-        color: 0xD4AF37, metalness: 0.9, roughness: 0.1 
-      });
-      const knot = new THREE.Mesh(geometry, material);
+      const knot = new THREE.Mesh(
+        new THREE.TorusKnotGeometry(4.2, 1.15, 180, 24),
+        new THREE.MeshStandardMaterial({ color: 0xF0C96A, metalness: 0.95, roughness: 0.18 })
+      );
       scene.add(knot);
 
-      const pLight = new THREE.PointLight(0xffffff, 1.5);
-      pLight.position.set(10, 10, 10);
-      scene.add(pLight);
-      scene.add(new THREE.AmbientLight(0xffffff, 0.8));
-
-      camera.position.z = 12;
-
-      function animate() {
-        requestAnimationFrame(animate);
-        knot.rotation.x += 0.005;
-        knot.rotation.y += 0.01;
-        renderer.render(scene, camera);
+      const N = 220, pos = new Float32Array(N * 3);
+      for (let i = 0; i < N; i++) {
+        const r = 6 + Math.random() * 5, t = Math.random() * 6.283, ph = Math.acos(2 * Math.random() - 1);
+        pos[i*3] = r * Math.sin(ph) * Math.cos(t); pos[i*3+1] = r * Math.sin(ph) * Math.sin(t) * .7; pos[i*3+2] = r * Math.cos(ph);
       }
-      animate();
+      const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xF8E6A8, size: .12, transparent: true, opacity: .85 }));
+      scene.add(dust);
+
+      const l1 = new THREE.PointLight(0xffffff, 1.6); l1.position.set(10, 10, 10); scene.add(l1);
+      const l2 = new THREE.PointLight(0xD9577A, 1.4); l2.position.set(-10, -6, 8); scene.add(l2);
+      const l3 = new THREE.PointLight(0x35C79B, 0.9); l3.position.set(0, 10, -8); scene.add(l3);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+      camera.position.z = 12.5;
+
+      let tt = 0;
+      (function animate() {
+        requestAnimationFrame(animate);
+        tt += 0.016;
+        knot.rotation.x += 0.005; knot.rotation.y += 0.01;
+        knot.position.y = Math.sin(tt * 1.2) * 0.35;
+        dust.rotation.y += 0.0015; dust.rotation.x = Math.sin(tt * .3) * .1;
+        l2.intensity = 1.4 + Math.sin(tt * 1.5) * .5;
+        scene.rotation.y += (mouse.x * .7 - scene.rotation.y) * .05;
+        scene.rotation.x += (mouse.y * .4 - scene.rotation.x) * .05;
+        renderer.render(scene, camera);
+      })();
+
+      addEventListener('resize', () => {
+        const nw = container.clientWidth, nh = container.clientHeight;
+        camera.aspect = nw / nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh);
+      });
     }
 
-    // Particle Stars
+    /* ===== PARTIKEL: kilau emas + kelopak ===== */
     const canvas = document.getElementById('particle-canvas');
     const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    const particles = [];
+    const fit = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+    fit(); addEventListener('resize', fit);
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mouse = { x: 0, y: 0 };
+    addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; });
 
-    class Particle {
-      constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 1.2;
-        this.speedX = (Math.random() - 0.5) * 0.3;
-        this.speedY = (Math.random() - 0.5) * 0.3;
+    class Spark {
+      constructor() { this.reset(true); }
+      reset(init) {
+        this.x = Math.random() * canvas.width; this.y = init ? Math.random() * canvas.height : canvas.height + 10;
+        this.r = Math.random() * 1.6 + .4; this.vy = -(Math.random() * .25 + .05); this.vx = (Math.random() - .5) * .15;
+        this.ph = Math.random() * 6.28; this.sp = Math.random() * .03 + .01;
+        this.c = Math.random() > .8 ? '#D9577A' : '#F0C96A';
       }
+      update() { this.x += this.vx; this.y += this.vy; this.ph += this.sp; if (this.y < -10) this.reset(); }
       draw() {
-        ctx.fillStyle = '#D4AF37';
-        ctx.globalAlpha = 0.2;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-        if(this.x > canvas.width) this.x = 0;
-        if(this.y > canvas.height) this.y = 0;
+        ctx.globalAlpha = .15 + .55 * Math.abs(Math.sin(this.ph));
+        ctx.fillStyle = this.c; ctx.shadowBlur = 8; ctx.shadowColor = this.c;
+        ctx.beginPath(); ctx.arc(this.x + mouse.x * this.r * 14, this.y + mouse.y * this.r * 14, this.r, 0, 6.283); ctx.fill();
       }
     }
-    for(let i=0; i<60; i++) particles.push(new Particle());
-    function anim() {
-      ctx.clearRect(0,0,canvas.width, canvas.height);
-      particles.forEach(p => { p.update(); p.draw(); });
+    class Petal {
+      constructor() { this.reset(true); }
+      reset(init) {
+        this.x = Math.random() * canvas.width; this.y = init ? Math.random() * canvas.height : -20;
+        this.s = Math.random() * 5 + 4; this.vy = Math.random() * .6 + .35; this.sw = Math.random() * 1.2 + .4;
+        this.ph = Math.random() * 6.28; this.rot = Math.random() * 6.28; this.vr = (Math.random() - .5) * .03;
+        this.c = Math.random() > .45 ? '#D9577A' : '#F0C96A';
+      }
+      update() { this.ph += .012; this.x += Math.sin(this.ph) * this.sw * .5; this.y += this.vy; this.rot += this.vr; if (this.y > canvas.height + 20) this.reset(); }
+      draw() {
+        ctx.save(); ctx.translate(this.x, this.y); ctx.rotate(this.rot); ctx.shadowBlur = 0;
+        ctx.globalAlpha = .5; ctx.fillStyle = this.c;
+        ctx.beginPath(); ctx.ellipse(0, 0, this.s, this.s * (.35 + .25 * Math.abs(Math.sin(this.ph * 2))), 0, 0, 6.283); ctx.fill(); ctx.restore();
+      }
+    }
+    const sparks = Array.from({ length: 70 }, () => new Spark());
+    const petals = [];
+    function startPetals() { if (!reduceMotion && !petals.length) for (let i = 0; i < 16; i++) petals.push(new Petal()); }
+    (function anim() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      sparks.forEach(p => { if (!reduceMotion) p.update(); p.draw(); });
+      ctx.shadowBlur = 0;
+      petals.forEach(p => { p.update(); p.draw(); });
+      ctx.globalAlpha = 1;
       requestAnimationFrame(anim);
-    }
-    anim();
+    })();
 
-    // Scroll Animation
+    /* ===== PROGRES SCROLL ===== */
+    const bar = document.getElementById('progress');
+    addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+    }, { passive: true });
+
+    /* ===== SCROLL REVEAL ===== */
     function initScrollReveal() {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if(entry.isIntersecting) entry.target.classList.add('visible');
-            });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      }), { threshold: 0.12 });
+      document.querySelectorAll('.fade-in').forEach(el => {
+        if (el.dataset.delay) el.style.transitionDelay = el.dataset.delay + 'ms';
+        io.observe(el);
+      });
     }
 
-    // Countdown
-    const weddingDate = new Date("2026-01-23T08:00:00").getTime();
-    setInterval(() => {
-      const now = new Date().getTime();
-      const diff = weddingDate - now;
+    /* ===== COUNTDOWN (WIB) ===== */
+    const weddingDate = new Date("2026-01-23T08:00:00+07:00").getTime();
+    const setNum = (el, v) => { if (el.innerText !== v) { el.innerText = v; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); } };
+    const pad = n => String(n).padStart(2, '0');
+    function tick() {
+      const diff = weddingDate - Date.now();
       if (diff > 0) {
-        document.getElementById("d").innerText = String(Math.floor(diff / 86400000)).padStart(2, '0');
-        document.getElementById("h").innerText = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-        document.getElementById("m").innerText = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-        document.getElementById("s").innerText = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+        setNum(d, pad(Math.floor(diff / 86400000)));
+        setNum(h, pad(Math.floor(diff % 86400000 / 3600000)));
+        setNum(m, pad(Math.floor(diff % 3600000 / 60000)));
+        setNum(s, pad(Math.floor(diff % 60000 / 1000)));
+      } else {
+        document.getElementById('cd-grid').style.display = 'none';
+        document.getElementById('cd-done').style.display = 'block';
       }
-    }, 1000);
+    }
+    tick(); setInterval(tick, 1000);
 
-    // RSVP
+    /* ===== RSVP ===== */
     document.getElementById('rsvp-form').onsubmit = (e) => {
       e.preventDefault();
-      const msg = `Assalamualaikum, Saya *${document.getElementById('nama').value}*.\nStatus: *${document.getElementById('kehadiran').value}*\nUcapan: ${document.getElementById('pesan').value}`;
+      const msg = `Assalamualaikum, Saya *${nama.value}*.\nStatus: *${kehadiran.value}*\nUcapan: ${pesan.value}`;
       window.open(`https://wa.me/6285242625419?text=${encodeURIComponent(msg)}`);
     };
 
-    // Guest Name from URL
-    const guest = new URLSearchParams(window.location.search).get('to');
-    if (guest) document.getElementById('guest-name').innerText = `Untuk ${decodeURIComponent(guest)}`;
-    
-    // Cursor
+    /* ===== NAMA TAMU DARI URL (?to=Nama) ===== */
+    const guest = new URLSearchParams(location.search).get('to');
+    if (guest) document.getElementById('guest-name').textContent = guest;
+
+    /* ===== CURSOR ===== */
     const cursor = document.getElementById('cursor');
-    document.addEventListener('mousemove', e => {
-        cursor.style.left = e.clientX + 'px';
-        cursor.style.top = e.clientY + 'px';
-    });
+    document.addEventListener('mousemove', e => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; });
   </script>
 </body>
-  </html>
+</html>
